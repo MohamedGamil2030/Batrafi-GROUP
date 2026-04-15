@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:wght@400;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ============================
+   CSS VARIABLES & RESET
+   ============================ */
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #1a2d45;
+  --navy-light: #243d5c;
+  --gold: #c9a84c;
+  --gold-light: #e0c070;
+  --gold-dim: #a08030;
+  --white: #f4f1eb;
+  --off-white: #e8e4da;
+  --gray-lt: #c8c4bc;
+  --gray: #8a8680;
+  --text-dark: #0d1b2a;
+  --text-mid: #2c3e50;
+
+  --font-ar: 'Tajawal', sans-serif;
+  --font-en-display: 'Cormorant Garamond', serif;
+  --font-en-body: 'Barlow Condensed', sans-serif;
+
+  --radius: 4px;
+  --radius-lg: 8px;
+  --shadow: 0 4px 30px rgba(13, 27, 42, 0.12);
+  --shadow-lg: 0 12px 60px rgba(13, 27, 42, 0.2);
+  --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: var(--font-ar);
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body.ltr { font-family: var(--font-en-body); }
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-pad { padding: 100px 0; }
+
+.dark-section {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ============================
+   LOADER
+   ============================ */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-inner { text-align: center; }
+
+.loader-logo {
+  font-size: 4rem;
+  color: var(--gold);
+  animation: pulse 1.5s ease-in-out infinite;
+  margin-bottom: 2rem;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(201,168,76,0.2);
+  margin: 0 auto 1rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loader-progress {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: load 2s ease forwards;
+}
+
+@keyframes load {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+.loader-text { color: var(--gray-lt); font-size: 0.9rem; letter-spacing: 0.05em; }
+
+/* ============================
+   NAVBAR
+   ============================ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+  padding: 0;
+}
+
+#navbar.scrolled {
+  background: rgba(13, 27, 42, 0.97);
+  box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 2.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 1rem;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-main {
+  color: var(--white);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: rgba(244,241,235,0.8);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  position: relative;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+
+.ltr .nav-links a::after { left: 0; right: auto; }
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+
+.lang-toggle {
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  padding: 0.35rem 0.9rem;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all var(--transition);
+  font-family: var(--font-en-body);
+}
+
+.lang-toggle:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: all var(--transition);
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================
+   HERO
+   ============================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out alternate infinite;
+}
+
+@keyframes heroZoom {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.12); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 27, 42, 0.88) 0%,
+    rgba(13, 27, 42, 0.65) 50%,
+    rgba(13, 27, 42, 0.82) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1.5rem;
+  max-width: 850px;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: var(--gold);
+  padding: 0.4rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 1.2s ease 0.2s both;
+}
+
+.hero-title {
+  color: var(--white);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 1.2s ease 0.4s both;
+}
+
+.hero-line1 { display: block; }
+.hero-line2 {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.ltr .hero-title { font-family: var(--font-en-display); }
+
+.hero-sub {
+  color: rgba(244,241,235,0.75);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+  animation: fadeUp 1.2s ease 0.6s both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 1.2s ease 0.8s both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.2rem;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(244,241,235,0.5);
+}
+
+.btn-outline:hover {
+  border-color: var(--white);
+  background: rgba(244,241,235,0.1);
+  transform: translateY(-2px);
+}
+
+.full-w { width: 100%; }
+
+.hero-stats {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(13,27,42,0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 1.2rem 3rem;
+  border-radius: var(--radius);
+  z-index: 2;
+  animation: fadeUp 1.2s ease 1s both;
+  white-space: nowrap;
+}
+
+.stat-item { text-align: center; }
+
+.stat-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.1;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: rgba(244,241,235,0.7);
+  letter-spacing: 0.04em;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(201,168,76,0.3);
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 1.5rem;
+  animation: bounce 2s ease infinite;
+  z-index: 2;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ============================
+   SECTION HEADERS
+   ============================ */
+.section-header { margin-bottom: 4rem; }
+.section-header.center { text-align: center; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 4px;
+  margin-bottom: 1rem;
+}
+
+.section-tag.light { color: var(--gold); }
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.section-title.light { color: var(--white); }
+
+.ltr .section-title { font-family: var(--font-en-display); }
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--gray);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.section-desc.light { color: rgba(244,241,235,0.65); }
+
+/* ============================
+   ABOUT
+   ============================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-images { position: relative; }
+
+.about-img-main {
+  width: 85%;
+  height: 480px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.about-img-main::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--gold);
+  border-radius: calc(var(--radius-lg) + 6px);
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.about-img-accent {
+  position: absolute;
+  bottom: -3rem;
+  right: -1rem;
+  width: 55%;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 3px solid var(--white);
+}
+
+.rtl .about-img-accent { right: auto; left: -1rem; }
+
+.about-badge-float {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: var(--navy);
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.badge-num {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.badge-txt {
+  font-size: 0.75rem;
+  color: var(--gray-lt);
+}
+
+.about-content .section-tag { margin-bottom: 1.2rem; }
+
+.about-content p {
+  color: var(--text-mid);
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.8;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.feature-icon { color: var(--gold); font-size: 0.8rem; }
+
+/* ============================
+   SERVICES
+   ============================ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.service-card {
+  background: rgba(26, 45, 69, 0.6);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background var(--transition);
+  cursor: pointer;
+  border: 1px solid rgba(201,168,76,0.07);
+}
+
+.service-card:hover {
+  background: rgba(201, 168, 76, 0.08);
+}
+
+.service-num {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: rgba(201,168,76,0.4);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-en-body);
+  font-weight: 600;
+}
+
+.service-icon-wrap {
+  width: 52px;
+  height: 52px;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  transition: transform var(--transition);
+}
+
+.service-card:hover .service-icon-wrap { transform: scale(1.1); }
+
+.service-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: rgba(244,241,235,0.6);
+  line-height: 1.7;
+}
+
+.service-arrow {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  color: var(--gold);
+  font-size: 1.2rem;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all var(--transition);
+}
+
+.rtl .service-arrow {
+  left: auto;
+  right: 1.5rem;
+  transform: translateX(8px) scaleX(-1);
+}
+
+.service-card:hover .service-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rtl .service-card:hover .service-arrow { transform: translateX(0) scaleX(-1); }
+
+/* ============================
+   PROJECTS
+   ============================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+.project-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 250px;
+  cursor: pointer;
+}
+
+.project-card.large {
+  grid-column: span 2;
+  height: 350px;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.project-card:hover img { transform: scale(1.08); }
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,27,42,0.9) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.project-card:hover .project-overlay { opacity: 1; }
+
+.proj-cat {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  width: fit-content;
+}
+
+.project-overlay h3 {
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ============================
+   CERTIFICATES
+   ============================ */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.cert-card {
+  background: rgba(26,45,69,0.8);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cert-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.cert-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--gold);
+  padding: 1.5rem 1.5rem 0;
+}
+
+.cert-info {
+  padding: 1rem 1.5rem;
+}
+
+.cert-info h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.cert-info p {
+  font-size: 0.85rem;
+  color: rgba(244,241,235,0.55);
+  margin-bottom: 0.7rem;
+}
+
+.cert-status {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.7rem;
+  border-radius: 30px;
+}
+
+.cert-status.valid {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.cert-placeholder {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+}
+
+.cert-blur-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13,27,42,0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-top: 1px solid rgba(201,168,76,0.2);
+}
+
+/* ============================
+   BRANCHES
+   ============================ */
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.branch-card {
+  background: var(--white);
+  border: 1px solid var(--off-white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  position: relative;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.branch-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+}
+
+.branch-card.main-branch {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, var(--white) 100%);
+}
+
+.branch-badge {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+}
+
+.rtl .branch-badge { left: auto; right: 1.5rem; }
+
+.branch-icon {
+  width: 52px;
+  height: 52px;
+  color: var(--navy-light);
+  margin-bottom: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.branch-card.main-branch .branch-icon { color: var(--gold-dim); }
+
+.branch-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.branch-card > p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin-bottom: 1.5rem;
+}
+
+.branch-details { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.branch-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+}
+
+.detail-icon { font-size: 1rem; }
+
+/* ============================
+   CONTACT
+   ============================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-form-wrap form {
+  background: rgba(26,45,69,0.8);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(244,241,235,0.7);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(244,241,235,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  color: var(--white);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color var(--transition), background var(--transition);
+  outline: none;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(244,241,235,0.08);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(244,241,235,0.3); }
+
+.form-success {
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  text-align: center;
+  color: #4ade80;
+}
+
+.form-success span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+.form-success p { font-size: 1rem; }
+.form-success.hidden { display: none; }
+
+.map-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 300px;
+  border: 1px solid rgba(201,168,76,0.2);
+  margin-bottom: 1.5rem;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: invert(90%) hue-rotate(180deg) brightness(0.85) saturate(0.8);
+}
+
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #25D366;
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all var(--transition);
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe57;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+}
+
+.whatsapp-btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+.footer {
+  background: #07111c;
+  color: rgba(244,241,235,0.6);
+  padding: 4rem 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.footer-links ul { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.footer-links a {
+  font-size: 0.88rem;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-contact p {
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(244,241,235,0.35);
+}
+
+/* ============================
+   SCROLL TO TOP
+   ============================ */
+#scrollTop {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition);
+  z-index: 999;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+}
+
+#scrollTop:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+#scrollTop.visible { opacity: 1; visibility: visible; }
+
+/* ============================
+   WHATSAPP FLOAT
+   ============================ */
+.wa-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #25D366;
+  color: #fff;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  z-index: 999;
+  transition: all var(--transition);
+}
+
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+
+/* ============================
+   SCROLL ANIMATIONS
+   ============================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { gap: 3rem; }
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 27, 42, 0.98);
+    backdrop-filter: blur(12px);
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    z-index: 999;
+  }
+
+  .nav-links.open a { font-size: 1.4rem; }
+  .hamburger { display: flex; z-index: 1001; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-images { display: none; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  .project-card.large { grid-column: span 2; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .branches-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { display: none; }
+}
+
+@media (max-width: 640px) {
+  .section-pad { padding: 70px 0; }
+  .container { padding: 0 1.2rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card.large { grid-column: span 1; height: 250px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-features { grid-template-columns: 1fr; }
+  .nav-container { padding: 1rem 1.2rem; }
+  #scrollTop { bottom: 5.5rem; }
+}
+
+/* ============================
+   LTR OVERRIDES
+   ============================ */
+.ltr { direction: ltr; }
+.ltr .service-arrow { transform: none; }
+.ltr .about-img-accent { right: -1rem; left: auto; }
+.ltr .branch-badge { right: auto; left: 1.5rem; }
+  </style>
+</head>
+<body class="rtl">
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-icon">⬡</span>
+      </div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+      <p class="loader-text" id="loader-text">جارٍ التحميل...</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-icon">⬡</span>
+        <div class="brand-text">
+          <span class="brand-main" data-ar="باطرفي" data-en="Batrafi">باطرفي</span>
+          <span class="brand-sub" data-ar="للمقاولات العامة" data-en="General Contracting">للمقاولات العامة</span>
+        </div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+        <li><a href="#about" data-ar="من نحن" data-en="About">من نحن</a></li>
+        <li><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+        <li><a href="#projects" data-ar="مشاريعنا" data-en="Projects">مشاريعنا</a></li>
+        <li><a href="#certificates" data-ar="الشهادات" data-en="Certificates">الشهادات</a></li>
+        <li><a href="#branches" data-ar="الفروع" data-en="Branches">الفروع</a></li>
+        <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=80" alt="Construction site" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge" data-ar="جدة، المملكة العربية السعودية" data-en="Jeddah, Saudi Arabia">جدة، المملكة العربية السعودية</div>
+      <h1 class="hero-title">
+        <span class="hero-line1" data-ar="نبني بثقة،" data-en="We Build with Confidence,">نبني بثقة،</span>
+        <span class="hero-line2" data-ar="نُنجز بامتياز" data-en="We Deliver Excellence">نُنجز بامتياز</span>
+      </h1>
+      <p class="hero-sub" data-ar="مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة — شريككم الموثوق في تشييد المستقبل" data-en="Abdulrahman Mahfouz Salem Batrafi General Contracting — Your trusted partner in building the future">مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة — شريككم الموثوق في تشييد المستقبل</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+        <a href="#services" class="btn btn-outline" data-ar="خدماتنا" data-en="Our Services">خدماتنا</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">+15</span>
+        <span class="stat-label" data-ar="سنة خبرة" data-en="Years Experience">سنة خبرة</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">+200</span>
+        <span class="stat-label" data-ar="مشروع منجز" data-en="Projects Completed">مشروع منجز</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">100٪</span>
+        <span class="stat-label" data-ar="رضا العملاء" data-en="Client Satisfaction">رضا العملاء</span>
+      </div>
+    </div>
+    <a href="#about" class="scroll-down">
+      <span class="scroll-arrow">↓</span>
+    </a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about section-pad">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Construction work" />
+          </div>
+          <div class="about-img-accent">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=500&q=80" alt="Building" />
+            <div class="about-badge-float">
+              <span class="badge-num">+15</span>
+              <span class="badge-txt" data-ar="عامًا من التميز" data-en="Years of Excellence">عامًا من التميز</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <div class="section-tag" data-ar="من نحن" data-en="About Us">من نحن</div>
+          <h2 class="section-title" data-ar="أسس من الثقة، جدران من الإتقان" data-en="Built on Trust, Crafted with Precision">أسس من الثقة، جدران من الإتقان</h2>
+          <p data-ar="مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة هي واحدة من المؤسسات الرائدة في قطاع المقاولات بمدينة جدة. تأسست المؤسسة على قيم الجودة والنزاهة والالتزام بالمواعيد، وقد نجحت عبر السنوات في تنفيذ مئات المشاريع السكنية والتجارية بمستوى عالٍ من الاحترافية." data-en="Abdulrahman Mahfouz Salem Batrafi General Contracting Establishment is one of Jeddah's leading contracting firms. Founded on values of quality, integrity, and punctuality, we have successfully delivered hundreds of residential and commercial projects with the highest level of professionalism.">مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة هي واحدة من المؤسسات الرائدة في قطاع المقاولات بمدينة جدة. تأسست المؤسسة على قيم الجودة والنزاهة والالتزام بالمواعيد، وقد نجحت عبر السنوات في تنفيذ مئات المشاريع السكنية والتجارية بمستوى عالٍ من الاحترافية.</p>
+          <p data-ar="نعمل وفق أعلى معايير السلامة والجودة، ونستخدم أفضل المواد وأحدث الأساليب الهندسية لضمان رضا عملائنا الكامل في كل مرحلة من مراحل التنفيذ." data-en="We operate according to the highest safety and quality standards, using the best materials and latest engineering methods to ensure complete client satisfaction at every stage of execution.">نعمل وفق أعلى معايير السلامة والجودة، ونستخدم أفضل المواد وأحدث الأساليب الهندسية لضمان رضا عملائنا الكامل في كل مرحلة من مراحل التنفيذ.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <span class="feature-icon">✦</span>
+              <span data-ar="جودة معتمدة في كل مشروع" data-en="Certified quality in every project">جودة معتمدة في كل مشروع</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">✦</span>
+              <span data-ar="فريق هندسي متخصص وذو خبرة" data-en="Specialized and experienced engineering team">فريق هندسي متخصص وذو خبرة</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">✦</span>
+              <span data-ar="التزام بالمواعيد والميزانية" data-en="Commitment to deadlines and budget">التزام بالمواعيد والميزانية</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">✦</span>
+              <span data-ar="دعم ما بعد التسليم" data-en="Post-delivery support">دعم ما بعد التسليم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services section-pad dark-section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-tag light" data-ar="ما نقدمه" data-en="What We Offer">ما نقدمه</div>
+        <h2 class="section-title light" data-ar="خدماتنا المتكاملة" data-en="Our Comprehensive Services">خدماتنا المتكاملة</h2>
+        <p class="section-desc light" data-ar="نقدم منظومة متكاملة من خدمات المقاولات لتلبية جميع احتياجاتكم الإنشائية" data-en="We provide a comprehensive suite of contracting services to meet all your construction needs">نقدم منظومة متكاملة من خدمات المقاولات لتلبية جميع احتياجاتكم الإنشائية</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">٠١</div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 56V24L32 8l24 16v32H8z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 56V36h24v20" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 36v20M20 44h24" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3 data-ar="البناء السكني" data-en="Residential Construction">البناء السكني</h3>
+          <p data-ar="تشييد المباني السكنية بمواصفات عالمية وتصاميم عصرية تلبي تطلعات العملاء" data-en="Building residential properties to international specifications with modern designs that meet client aspirations">تشييد المباني السكنية بمواصفات عالمية وتصاميم عصرية تلبي تطلعات العملاء</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">٠٢</div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="16" width="48" height="36" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="M8 28h48M20 16V8M44 16V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 38h8M36 38h8M20 46h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-ar="الترميم والتجديد" data-en="Renovation & Restoration">الترميم والتجديد</h3>
+          <p data-ar="ترميم وتجديد المباني السكنية وغير السكنية للعودة إلى الحياة بمظهر جديد وجودة أعلى" data-en="Renovation and restoration of residential and non-residential buildings, breathing new life with improved quality">ترميم وتجديد المباني السكنية وغير السكنية للعودة إلى الحياة بمظهر جديد وجودة أعلى</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">٠٣</div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 52V20M52 52V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 20L32 8l20 12" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 52h48M22 52V36h20v16" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 data-ar="المقاولات العامة" data-en="General Contracting">المقاولات العامة</h3>
+          <p data-ar="تنفيذ مشاريع المقاولات الشاملة بكفاءة عالية وإدارة متكاملة لجميع مراحل البناء" data-en="Executing comprehensive contracting projects with high efficiency and integrated management of all construction phases">تنفيذ مشاريع المقاولات الشاملة بكفاءة عالية وإدارة متكاملة لجميع مراحل البناء</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">٠٤</div>
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 8h32v48H16z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 8V4M40 8V4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M24 24h16M24 34h16M24 44h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="44" cy="46" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M40 46l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 data-ar="أعمال التشطيب" data-en="Finishing Works">أعمال التشطيب</h3>
+          <p data-ar="تشطيبات داخلية وخارجية بأعلى مستوى من الدقة والجمال لإكمال مشروعك بصورة احترافية" data-en="Interior and exterior finishes with the highest level of precision and beauty to complete your project professionally">تشطيبات داخلية وخارجية بأعلى مستوى من الدقة والجمال لإكمال مشروعك بصورة احترافية</p>
+          <div class="service-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects section-pad">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-tag" data-ar="أعمالنا" data-en="Our Work">أعمالنا</div>
+        <h2 class="section-title" data-ar="مشاريعنا المنجزة" data-en="Completed Projects">مشاريعنا المنجزة</h2>
+        <p class="section-desc" data-ar="نماذج من مشاريعنا التي تعكس مستوى الجودة والاحترافية التي نلتزم بها" data-en="Samples of our projects that reflect the quality and professionalism we are committed to">نماذج من مشاريعنا التي تعكس مستوى الجودة والاحترافية التي نلتزم بها</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card large">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=900&q=80" alt="Project 1" />
+          <div class="project-overlay">
+            <span class="proj-cat" data-ar="بناء سكني" data-en="Residential">بناء سكني</span>
+            <h3 data-ar="فيلا سكنية فاخرة – حي الروضة" data-en="Luxury Residential Villa – Al Rawdah">فيلا سكنية فاخرة – حي الروضة</h3>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Project 2" />
+          <div class="project-overlay">
+            <span class="proj-cat" data-ar="تشطيب" data-en="Finishing">تشطيب</span>
+            <h3 data-ar="تشطيب داخلي – مجمع سكني" data-en="Interior Finishing – Residential Complex">تشطيب داخلي – مجمع سكني</h3>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Project 3" />
+          <div class="project-overlay">
+            <span class="proj-cat" data-ar="ترميم" data-en="Renovation">ترميم</span>
+            <h3 data-ar="ترميم مبنى تجاري – وسط جدة" data-en="Commercial Building Renovation – Jeddah Center">ترميم مبنى تجاري – وسط جدة</h3>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1590247813693-5541d1c609fd?w=600&q=80" alt="Project 4" />
+          <div class="project-overlay">
+            <span class="proj-cat" data-ar="مقاولات عامة" data-en="Contracting">مقاولات عامة</span>
+            <h3 data-ar="مجمع سكني متكامل – العزيزية" data-en="Integrated Residential Complex – Al Aziziyah">مجمع سكني متكامل – العزيزية</h3>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&q=80" alt="Project 5" />
+          <div class="project-overlay">
+            <span class="proj-cat" data-ar="بناء" data-en="Construction">بناء</span>
+            <h3 data-ar="برج سكني – شمال جدة" data-en="Residential Tower – North Jeddah">برج سكني – شمال جدة</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="certificates section-pad dark-section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-tag light" data-ar="الوثائق الرسمية" data-en="Official Documents">الوثائق الرسمية</div>
+        <h2 class="section-title light" data-ar="شهاداتنا وتراخيصنا" data-en="Our Certificates & Licenses">شهاداتنا وتراخيصنا</h2>
+        <p class="section-desc light" data-ar="نعمل وفق الأطر القانونية المعتمدة في المملكة العربية السعودية" data-en="We operate in full compliance with Saudi Arabia's approved legal frameworks">نعمل وفق الأطر القانونية المعتمدة في المملكة العربية السعودية</p>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="6" width="44" height="52" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M20 18h24M20 26h24M20 34h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="44" cy="46" r="8" stroke="currentColor" stroke-width="2.5"/><path d="M40.5 46l2.5 2.5 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="cert-info">
+            <h3 data-ar="الشهادة الضريبية" data-en="Tax Certificate">الشهادة الضريبية</h3>
+            <p data-ar="مسجلة لدى هيئة الزكاة والضريبة والجمارك" data-en="Registered with ZATCA">مسجلة لدى هيئة الزكاة والضريبة والجمارك</p>
+            <span class="cert-status valid" data-ar="سارية المفعول" data-en="Valid">سارية المفعول</span>
+          </div>
+          <div class="cert-placeholder">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=400&q=70" alt="Tax Certificate" />
+            <div class="cert-blur-overlay">
+              <span data-ar="وثيقة رسمية" data-en="Official Document">وثيقة رسمية</span>
+            </div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 6l4.9 15.1h15.9l-12.9 9.3 4.9 15.2L32 36.3l-12.8 9.3 4.9-15.2L11.2 21h15.9z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/></svg>
+          </div>
+          <div class="cert-info">
+            <h3 data-ar="السجل التجاري" data-en="Commercial Registration">السجل التجاري</h3>
+            <p data-ar="مسجلة في وزارة التجارة والصناعة" data-en="Registered with the Ministry of Commerce">مسجلة في وزارة التجارة والصناعة</p>
+            <span class="cert-status valid" data-ar="سارية المفعول" data-en="Valid">سارية المفعول</span>
+          </div>
+          <div class="cert-placeholder">
+            <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=400&q=70" alt="Commercial Registration" />
+            <div class="cert-blur-overlay">
+              <span data-ar="وثيقة رسمية" data-en="Official Document">وثيقة رسمية</span>
+            </div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 48V20L32 8l20 12v28l-20 8-20-8z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 8v40M12 20l20 12 20-12" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <div class="cert-info">
+            <h3 data-ar="ترخيص المقاولات" data-en="Contracting License">ترخيص المقاولات</h3>
+            <p data-ar="مرخصة من وزارة الشؤون البلدية والقروية" data-en="Licensed by the Ministry of Municipal Affairs">مرخصة من وزارة الشؤون البلدية والقروية</p>
+            <span class="cert-status valid" data-ar="سارية المفعول" data-en="Valid">سارية المفعول</span>
+          </div>
+          <div class="cert-placeholder">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=70" alt="Contracting License" />
+            <div class="cert-blur-overlay">
+              <span data-ar="وثيقة رسمية" data-en="Official Document">وثيقة رسمية</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section id="branches" class="branches section-pad">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-tag" data-ar="مواقعنا" data-en="Our Locations">مواقعنا</div>
+        <h2 class="section-title" data-ar="فروعنا في جدة" data-en="Our Branches in Jeddah">فروعنا في جدة</h2>
+      </div>
+      <div class="branches-grid">
+        <div class="branch-card main-branch">
+          <div class="branch-badge" data-ar="المقر الرئيسي" data-en="Headquarters">المقر الرئيسي</div>
+          <div class="branch-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 6C21.5 6 13 14.5 13 25c0 15 19 33 19 33s19-18 19-33C51 14.5 42.5 6 32 6z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="25" r="6" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3 data-ar="حي العزيزية" data-en="Al Aziziyah District">حي العزيزية</h3>
+          <p data-ar="جدة، المملكة العربية السعودية" data-en="Jeddah, Saudi Arabia">جدة، المملكة العربية السعودية</p>
+          <div class="branch-details">
+            <div class="branch-detail">
+              <span class="detail-icon">📞</span>
+              <span>+966 567844497</span>
+            </div>
+            <div class="branch-detail">
+              <span class="detail-icon">🕐</span>
+              <span data-ar="السبت – الخميس: ٨ص – ٥م" data-en="Sat – Thu: 8AM – 5PM">السبت – الخميس: ٨ص – ٥م</span>
+            </div>
+            <div class="branch-detail">
+              <span class="detail-icon">✉️</span>
+              <span>info@batrafi-contracting.sa</span>
+            </div>
+          </div>
+        </div>
+        <div class="branch-card">
+          <div class="branch-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 6C21.5 6 13 14.5 13 25c0 15 19 33 19 33s19-18 19-33C51 14.5 42.5 6 32 6z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="25" r="6" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3 data-ar="شمال جدة" data-en="North Jeddah">شمال جدة</h3>
+          <p data-ar="مكتب ميداني لخدمة مشاريع شمال المدينة" data-en="Field office serving North Jeddah projects">مكتب ميداني لخدمة مشاريع شمال المدينة</p>
+          <div class="branch-details">
+            <div class="branch-detail">
+              <span class="detail-icon">📞</span>
+              <span>+966 541441229</span>
+            </div>
+            <div class="branch-detail">
+              <span class="detail-icon">🕐</span>
+              <span data-ar="السبت – الخميس: ٨ص – ٥م" data-en="Sat – Thu: 8AM – 5PM">السبت – الخميس: ٨ص – ٥م</span>
+            </div>
+          </div>
+        </div>
+        <div class="branch-card">
+          <div class="branch-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 6C21.5 6 13 14.5 13 25c0 15 19 33 19 33s19-18 19-33C51 14.5 42.5 6 32 6z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="25" r="6" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3 data-ar="جنوب جدة" data-en="South Jeddah">جنوب جدة</h3>
+          <p data-ar="مكتب ميداني لخدمة مشاريع جنوب المدينة" data-en="Field office serving South Jeddah projects">مكتب ميداني لخدمة مشاريع جنوب المدينة</p>
+          <div class="branch-details">
+            <div class="branch-detail">
+              <span class="detail-icon">📞</span>
+              <span>+966 503674166</span>
+            </div>
+            <div class="branch-detail">
+              <span class="detail-icon">🕐</span>
+              <span data-ar="السبت – الخميس: ٨ص – ٥م" data-en="Sat – Thu: 8AM – 5PM">السبت – الخميس: ٨ص – ٥م</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact section-pad dark-section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-tag light" data-ar="تواصل معنا" data-en="Get In Touch">تواصل معنا</div>
+        <h2 class="section-title light" data-ar="نسمعك دائمًا" data-en="We're Always Listening">نسمعك دائمًا</h2>
+        <p class="section-desc light" data-ar="تواصل معنا وسنرد عليك في أسرع وقت ممكن" data-en="Reach out to us and we'll respond as soon as possible">تواصل معنا وسنرد عليك في أسرع وقت ممكن</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form-wrap">
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+              <input type="text" id="nameInput" placeholder="" required />
+            </div>
+            <div class="form-group">
+              <label data-ar="رقم الجوال" data-en="Phone Number">رقم الجوال</label>
+              <input type="tel" id="phoneInput" required />
+            </div>
+            <div class="form-group">
+              <label data-ar="رسالتك" data-en="Your Message">رسالتك</label>
+              <textarea id="msgInput" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-w" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+          </form>
+          <div id="formSuccess" class="form-success hidden">
+            <span>✓</span>
+            <p data-ar="تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا." data-en="Your message was sent successfully! We'll contact you soon.">تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا.</p>
+          </div>
+        </div>
+        <div class="contact-info-wrap">
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14855.47!2d39.1925!3d21.4735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3d01a0e0e0e0f%3A0x0!2z2K_ZiSDYp9mE2Kry2K_ZiteZ2Kk!5e0!3m2!1sar!2ssa!4v1700000000000"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Al Aziziyah, Jeddah">
+            </iframe>
+          </div>
+          <a href="https://wa.me/966567844497" target="_blank" class="whatsapp-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="brand-icon">⬡</span>
+            <div class="brand-text">
+              <span class="brand-main" data-ar="باطرفي" data-en="Batrafi">باطرفي</span>
+              <span class="brand-sub" data-ar="للمقاولات العامة" data-en="General Contracting">للمقاولات العامة</span>
+            </div>
+          </div>
+          <p data-ar="شريككم الموثوق في تشييد المستقبل — جدة، المملكة العربية السعودية" data-en="Your trusted partner in building the future — Jeddah, Saudi Arabia">شريككم الموثوق في تشييد المستقبل — جدة، المملكة العربية السعودية</p>
+        </div>
+        <div class="footer-links">
+          <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+          <ul>
+            <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+            <li><a href="#about" data-ar="من نحن" data-en="About">من نحن</a></li>
+            <li><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+            <li><a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a></li>
+            <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4 data-ar="تواصل معنا" data-en="Contact">تواصل معنا</h4>
+          <p>📍 <span data-ar="حي العزيزية، جدة، السعودية" data-en="Al Aziziyah, Jeddah, KSA">حي العزيزية، جدة، السعودية</span></p>
+          <p>📞 +966 567844497</p>
+          <p>✉️ info@batrafi-contracting.sa</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-ar="© ٢٠٢٤ مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة. جميع الحقوق محفوظة." data-en="© 2024 Abdulrahman Mahfouz Salem Batrafi General Contracting. All rights reserved.">© ٢٠٢٤ مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top -->
+  <button id="scrollTop" onclick="scrollToTop()" aria-label="Scroll to top">↑</button>
+
+  <!-- WhatsApp Floating -->
+  <a href="https://wa.me/966567844497" target="_blank" class="wa-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+/* ============================
+   script.js — Batrafi Contracting (Merged)
+   ============================ */
+
+// ── State ──────────────────────────────────────────────────────────────────
+let currentLang = 'ar';
+
+// ── Loader ─────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  const loaderText = document.getElementById('loader-text');
+
+  setTimeout(() => {
+    loaderText.textContent = currentLang === 'ar' ? 'اكتمل التحميل' : 'Complete';
+  }, 1800);
+
+  setTimeout(() => {
+    loader.classList.add('hidden');
+  }, 2200);
+});
+
+// ── Navbar scroll behavior ──────────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+const scrollTopBtn = document.getElementById('scrollTop');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+    scrollTopBtn.classList.add('visible');
+  } else {
+    navbar.classList.remove('scrolled');
+    scrollTopBtn.classList.remove('visible');
+  }
+});
+
+// ── Mobile menu ─────────────────────────────────────────────────────────────
+function toggleMenu() {
+  const links = document.getElementById('navLinks');
+  const hamburger = document.getElementById('hamburger');
+  links.classList.toggle('open');
+  hamburger.classList.toggle('open');
+  document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    const links = document.getElementById('navLinks');
+    const hamburger = document.getElementById('hamburger');
+    if (links.classList.contains('open')) {
+      links.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// ── Scroll to top ───────────────────────────────────────────────────────────
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Language toggle ─────────────────────────────────────────────────────────
+function toggleLang() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  applyLanguage();
+}
+
+function applyLanguage() {
+  const html = document.documentElement;
+  const body = document.body;
+  const toggleBtn = document.getElementById('langToggle');
+
+  if (currentLang === 'en') {
+    html.setAttribute('lang', 'en');
+    html.setAttribute('dir', 'ltr');
+    body.classList.remove('rtl');
+    body.classList.add('ltr');
+    toggleBtn.textContent = 'ع';
+    document.title = 'Batrafi General Contracting';
+  } else {
+    html.setAttribute('lang', 'ar');
+    html.setAttribute('dir', 'rtl');
+    body.classList.remove('ltr');
+    body.classList.add('rtl');
+    toggleBtn.textContent = 'EN';
+    document.title = 'مؤسسة عبدالرحمن محفوظ سالم باطرفي للمقاولات العامة';
+  }
+
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    const text = currentLang === 'ar'
+      ? el.getAttribute('data-ar')
+      : el.getAttribute('data-en');
+    if (text) el.textContent = text;
+  });
+
+  const loaderText = document.getElementById('loader-text');
+  if (loaderText) {
+    loaderText.textContent = currentLang === 'ar' ? 'جارٍ التحميل...' : 'Loading...';
+  }
+}
+
+// ── Scroll Reveal ────────────────────────────────────────────────────────────
+function initReveal() {
+  const revealSelectors = [
+    '.about-content',
+    '.about-images',
+    '.service-card',
+    '.project-card',
+    '.cert-card',
+    '.branch-card',
+    '.contact-form-wrap',
+    '.contact-info-wrap',
+    '.section-header',
+    '.stat-item',
+    '.footer-brand',
+    '.footer-links',
+    '.footer-contact',
+  ];
+
+  revealSelectors.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add('reveal');
+      const delay = Math.min(i * 0.1, 0.4);
+      el.style.transitionDelay = `${delay}s`;
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ── Active nav highlight ─────────────────────────────────────────────────────
+function initActiveNav() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.style.color = link.getAttribute('href') === `#${id}`
+            ? 'var(--gold)'
+            : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+// ── Contact form ─────────────────────────────────────────────────────────────
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+
+  const name = document.getElementById('nameInput').value.trim();
+  const phone = document.getElementById('phoneInput').value.trim();
+  const msg = document.getElementById('msgInput').value.trim();
+
+  if (!name || !phone || !msg) return;
+
+  const btn = form.querySelector('button[type="submit"]');
+  btn.textContent = currentLang === 'ar' ? 'جارٍ الإرسال...' : 'Sending...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    form.style.display = 'none';
+    success.classList.remove('hidden');
+  }, 1200);
+}
+
+// ── Smooth anchor scroll ─────────────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    const offset = 80;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+
+// ── Parallax on hero ─────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const heroImg = document.querySelector('.hero-img');
+  if (!heroImg) return;
+  const scrolled = window.scrollY;
+  if (scrolled < window.innerHeight) {
+    heroImg.style.transform = `scale(1.05) translateY(${scrolled * 0.15}px)`;
+  }
+});
+
+// ── Number counter animation ─────────────────────────────────────────────────
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    el.style.transform = 'scale(1.1)';
+    el.style.color = 'var(--gold-light)';
+    setTimeout(() => {
+      el.style.transform = '';
+      el.style.color = '';
+    }, 600);
+  });
+}
+
+const statsSection = document.querySelector('.hero-stats');
+if (statsSection) {
+  const statsObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      statsObserver.disconnect();
+    }
+  });
+  statsObserver.observe(statsSection);
+}
+
+// ── Cursor trail (desktop only) ──────────────────────────────────────────────
+if (window.innerWidth > 900) {
+  let dots = [];
+  const maxDots = 6;
+
+  document.addEventListener('mousemove', (e) => {
+    const target = e.target.closest('.dark-section');
+    if (!target) return;
+
+    const dot = document.createElement('div');
+    dot.style.cssText = `
+      position: fixed;
+      left: ${e.clientX}px;
+      top: ${e.clientY}px;
+      width: 5px;
+      height: 5px;
+      background: rgba(201,168,76,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.5s;
+    `;
+    document.body.appendChild(dot);
+    dots.push(dot);
+    if (dots.length > maxDots) {
+      const old = dots.shift();
+      old.style.opacity = '0';
+      setTimeout(() => old.remove(), 500);
+    }
+    setTimeout(() => {
+      dot.style.opacity = '0';
+      setTimeout(() => dot.remove(), 500);
+      dots = dots.filter(d => d !== dot);
+    }, 200);
+  });
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  initActiveNav();
+  applyLanguage();
+});
+  </script>
+</body>
+</html>
